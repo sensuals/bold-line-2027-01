@@ -1,19 +1,33 @@
+"""Bold Line 2027 entry: emit one crypto-and-AI prediction for 2027."""
+
 import os
 
-ENTRY = (
+PREDICTION = (
     "By December 2027 an AI-run firm with no human officers will employ "
     "500 people on a USDC payroll, hiring and firing them by smart contract."
 )
 
+MAX_CHARS = 200
+
+
+def checked_prediction() -> str:
+    text = PREDICTION.strip()
+    if "\n" in text:
+        raise SystemExit("prediction must stay on one line")
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise SystemExit("prediction outside the 1-200 character gate")
+    # The gate counts UTF-8 characters; reject anything that is only spaces.
+    if not text.strip():
+        raise SystemExit("prediction is blank")
+    return text
+
 
 def main() -> None:
-    text = ENTRY.strip()
-    if not (1 <= len(text) <= 200) or "\n" in text or not text.strip():
-        raise SystemExit("entry fails the 1-200 character one-line gate")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="") as fh:
-        fh.write(text)
+    target = os.path.join(out_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8", newline="") as handle:
+        handle.write(checked_prediction())
 
 
 if __name__ == "__main__":
