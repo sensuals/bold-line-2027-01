@@ -3,8 +3,8 @@
 import os
 
 PREDICTION = (
-    "By December 2027 an AI-run firm with no human officers will employ "
-    "500 people on a USDC payroll, hiring and firing them by smart contract."
+    "In 2027 a ZK proof will verify perfectly while $180M leaves a vault, "
+    "because the AI auditor proved the exploit code was the approved code."
 )
 
 MAX_CHARS = 200
